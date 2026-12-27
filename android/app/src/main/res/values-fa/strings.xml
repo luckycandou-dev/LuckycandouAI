@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">LuckycandouAI</string>
     <string name="pair_title">با رایانه جفت شود؟</string>
     <string name="pair_message">«⁨%1$s⁩» در نشانی ⁦%2$s⁩ (پورت ⁦%3$d⁩).\n\nبررسی کنید که پنجره جفت‌سازی روی رایانه کد ⁦%4$s⁩ را نشان دهد.\n\nفقط در صورتی ادامه دهید که جفت‌سازی را خودتان از آن رایانه آغاز کرده‌اید.</string>
     <string name="pair_positive">جفت کردن</string>
