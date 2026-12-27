@@ -1,7 +1,7 @@
 {
-  "name": "PhoneBox",
-  "short_name": "PhoneBox",
-  "description": "The PhoneBox desk panel for your computer",
+  "name": "LuckycandouAI",
+  "short_name": "LuckycandouAI",
+  "description": "LuckycandouAI desk panel for your computer",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
