@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">LuckycandouAI</string>
     <string name="pair_title">要与电脑配对吗？</string>
     <string name="pair_message">电脑「%1$s」，地址 %2$s（端口 %3$d）。\n\n请确认电脑上的配对码为 %4$s。\n\n请只在由你从这台电脑发起配对时继续。</string>
     <string name="pair_positive">配对</string>
