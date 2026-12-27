@@ -85,12 +85,8 @@ jobs:
     strategy:
       matrix:
         include:
+          # LuckycandouAI ships only the Android phone app and Windows x64 desktop agent.
           - { os: windows-latest, rid: win-x64, tfm: net10.0-windows10.0.19041.0 }
-          - { os: windows-11-arm, rid: win-arm64, tfm: net10.0-windows10.0.19041.0 }
-          - { os: ubuntu-latest, rid: linux-x64, tfm: net10.0 }
-          - { os: ubuntu-24.04-arm, rid: linux-arm64, tfm: net10.0 }
-          - { os: macos-latest, rid: osx-arm64, tfm: net10.0 }
-          - { os: macos-15-intel, rid: osx-x64, tfm: net10.0 }
     runs-on: ${{ matrix.os }}
     permissions:
       contents: read
@@ -227,19 +223,10 @@ jobs:
       - name: Checksums
         working-directory: dist
         run: |
-          test "$(find . -maxdepth 1 -type f | wc -l)" -eq 17
-          test "$(find . -maxdepth 1 -type f -name '*.zip' | wc -l)" -eq 6
-          test -f "PhoneBoxAgent-${{ needs.version.outputs.version }}-win-arm64.zip"
-          test "$(find . -maxdepth 1 -type f -name '*.tar.gz' | wc -l)" -eq 2
-          test -f "PhoneBoxAgent-${{ needs.version.outputs.version }}-linux-x64.tar.gz"
-          test -f "PhoneBoxAgent-${{ needs.version.outputs.version }}-linux-arm64.tar.gz"
-          test "$(find . -maxdepth 1 -type f -name '*.deb' | wc -l)" -eq 2
-          test -f "PhoneBox-${{ needs.version.outputs.version }}-linux-x64.deb"
-          test -f "PhoneBox-${{ needs.version.outputs.version }}-linux-arm64.deb"
-          test "$(find . -maxdepth 1 -type f -name '*.rpm' | wc -l)" -eq 2
-          test -f "PhoneBox-${{ needs.version.outputs.version }}-linux-x86_64.rpm"
-          test -f "PhoneBox-${{ needs.version.outputs.version }}-linux-aarch64.rpm"
-          test "$(find . -maxdepth 1 -type f -name '*.dmg' | wc -l)" -eq 2
+          # One Android APK, one Windows x64 agent ZIP, one Windows installer and one provenance bundle.
+          test "$(find . -maxdepth 1 -type f | wc -l)" -eq 4
+          test "$(find . -maxdepth 1 -type f -name '*.zip' | wc -l)" -eq 1
+          test -f "PhoneBoxAgent-${{ needs.version.outputs.version }}-win-x64.zip"
           test "$(find . -maxdepth 1 -type f -name '*-setup.exe' | wc -l)" -eq 1
           test "$(find . -maxdepth 1 -type f -name '*.apk' | wc -l)" -eq 1
           sha256sum * > "SHA256SUMS-${{ needs.version.outputs.version }}.txt"
